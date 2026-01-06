@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Itim', cursive; /* ใช้ฟอนต์ลายมือน่ารักๆ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #main-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 85%;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        h1 { 
+            color: #ff4d6d; 
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 150px; /* กันหน้าจอกระตุกเวลาปุ่มขยาย */
+        }
+
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            font-family: 'Itim', cursive;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #yes-btn { 
+            background-color: #ff4d6d; 
+            color: white; 
+            position: relative;
+            z-index: 10;
+        }
+
+        #no-btn { 
+            background-color: #adb5bd; 
+            color: white; 
+            font-size: 16px;
+        }
+
+        /* ซ่อนหน้าสุดท้ายไว้ก่อน */
+        #final-page { display: none; }
+        
+        .our-photo {
+            width: 70%;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 5px solid #fff0f3;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        p { 
+            color: #594d5b; 
+            font-size: 1.2rem;
+            line-height: 1.6; 
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <div id="question-page">
+            <span class="heart-icon">💖</span>
+            <h1 id="question">อ้วรรักเค้าม้ายยย? 🥺</h1>
+            <div class="btn-group">
+                <button id="yes-btn" onclick="sayYes()">รักกกก</button>
+                <button id="no-btn" onclick="sayNo()">ม่ายรักก</button>
+            </div>
+        </div>
+
+        <div id="final-page">
+            <h1>เย้! เค้าก็รักเหมือนกันน๊าาาาา ❤️</h1>
+            <img src="S21192713.jpg" alt="รูปของเรา" class="our-photo" id="couple-img">
+            <p>ขอบคุณที่รักกันนะงับ!</p>
+            <p style="font-size: 1.4rem; color: #ff4d6d;"><b>เค้ารักอ้วนที่สุดในโลกเลย!</b></p>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noMessages = [
+            "ม่ายรักก",
+            "แน่ใจหรออ้วร? 🥺",
+            "คิดอีกทีซิ...",
+            "เสียใจนะเนี่ยยย 😭",
+            "กดปุ่มแดงเถอะน้าาา",
+            "ยอมแล้วใช่ม้ายยย?",
+            "กดไม่ได้แล้วล่ะสิ!"
+        ];
+
+        function sayNo() {
+            noCount++;
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            
+            // 1. ทำให้ปุ่ม "ม่ายรักก" เล็กลงและจางลงเรื่อยๆ
+            let noScale = Math.max(0.3, 1 - (noCount * 0.15));
+            noBtn.style.transform = `scale(${noScale})`;
+            noBtn.style.opacity = 1 - (noCount * 0.1);
+
+            // 2. ทำให้ปุ่ม "รักกกก" ใหญ่ขึ้นแบบอลังการ
+            let yesScale = 1 + (noCount * 0.5);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // 3. เปลี่ยนคำที่ปุ่ม NO
+            if (noCount < noMessages.length) {
+                noBtn.innerText = noMessages[noCount];
+            } else {
+                noBtn.style.display = 'none'; // หายไปเลยเมื่อกดถึงจุดที่กำหนด
+            }
+        }
+
+        function sayYes() {
+            // 1. รัวพลุสีชมพูขาว
+            var end = Date.now() + (4 * 1000);
+            var colors = ['#ff4d6d', '#ffffff', '#ffb3c1', '#ff758f'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // 2. สลับไปหน้าบอกรัก
+            document.getElementById('question-page').style.display = 'none';
+            document.getElementById('final-page').style.display = 'block';
+            
+            // เอฟเฟกต์การเด้งของ Card
+            document.getElementById('main-card').style.transform = 'scale(1.05)';
+        }
+    </script>
+</body>
+</html>
